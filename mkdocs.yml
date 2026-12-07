@@ -23,7 +23,7 @@ theme:
 
 nav:
   - Presentación: index.md
-  - VirtualBox:
+  - Máquinas Virtuales:
       - Guía de conexión SSH: guia-ssh.md
       - Guía de conexión HTTP: guia_conexion_http.md
       - Guía de conexión HTTPS: guia_conexion_https.md
@@ -32,4 +32,5 @@ nav:
   - Python:
       - Guía Completa de Python: python.md
   - Docker:
-      - Guía de Docker en Windows (CMD): guia_de_docker_en_windows_cmd.md
+      - Guía de Docker en Windows (CMD): guia_docker_windows.md
+      - Crear un contenedor Alpine Linux aislado en Docker Desktop: alpine_linux_aislado_en_docker_desktop.md
