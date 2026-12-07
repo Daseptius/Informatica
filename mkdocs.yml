@@ -23,7 +23,7 @@ theme:
 
 nav:
   - Presentación: index.md
-  - Máquinas Virtuales:
+  - VirtualBox:
       - Guía de conexión SSH: guia-ssh.md
       - Guía de conexión HTTP: guia_conexion_http.md
       - Guía de conexión HTTPS: guia_conexion_https.md
