@@ -33,4 +33,4 @@ nav:
       - Guía Completa de Python: python.md
   - Docker:
       - Guía de Docker en Windows (CMD): guia_docker_windows.md
-      - Crear un contenedor Alpine Linux aislado en Docker Desktop: alpine_linux_aislado_en_docker_desktop.md
+      - Crear un contenedor aislado Alpine Linux: alpine_linux_aislado_en_docker_desktop.md
