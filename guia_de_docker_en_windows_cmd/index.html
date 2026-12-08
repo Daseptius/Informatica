@@ -1,0 +1,3116 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../python/">
+      
+      
+        <link rel="next" href="../alpine_linux_aislado_en_docker_desktop/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Guía de Docker en Windows (CMD) - Informática</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#guia-de-docker-en-windows-cmd" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="Informática" class="md-header__button md-logo" aria-label="Informática" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Informática
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Guía de Docker en Windows (CMD)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="green"  aria-label="Cambiar a modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="deep-orange"  aria-label="Cambiar a modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Informática" class="md-nav__button md-logo" aria-label="Informática" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Informática
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Presentación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VirtualBox
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    VirtualBox
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guia-ssh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de conexión SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guia_conexion_http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de conexión HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guia_conexion_https/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de conexión HTTPS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Linux
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guia_linea_de_comandos_linux/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentos de la Línea de Comandos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía Completa de Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Docker
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de Docker en Windows (CMD)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guía de Docker en Windows (CMD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Introducción
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepto-1-imagenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepto 1: Imágenes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepto 1: Imágenes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-que-es-una-imagen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 ¿Qué es una imagen?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-de-donde-salen-las-imagenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 ¿De dónde salen las imágenes?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-como-obtener-una-imagen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Cómo obtener una imagen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-como-listar-y-examinar-imagenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Cómo listar y examinar imágenes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-como-gestionar-imagenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Cómo gestionar imágenes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-resumen-del-concepto-imagen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Resumen del concepto Imagen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepto-2-contenedores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepto 2: Contenedores
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepto 2: Contenedores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-que-es-un-contenedor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 ¿Qué es un contenedor?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-como-crear-y-ejecutar-un-contenedor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Cómo crear y ejecutar un contenedor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-como-listar-contenedores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Cómo listar contenedores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-ciclo-de-vida-del-contenedor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Ciclo de vida del contenedor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-interactuar-con-un-contenedor-en-ejecucion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Interactuar con un contenedor en ejecución
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-inspeccionar-un-contenedor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 Inspeccionar un contenedor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-copiar-archivos-entre-host-y-contenedor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 Copiar archivos entre host y contenedor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#28-como-eliminar-contenedores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8 Cómo eliminar contenedores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#29-resumen-del-concepto-contenedor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.9 Resumen del concepto Contenedor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepto-3-volumenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepto 3: Volúmenes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepto 3: Volúmenes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-por-que-existen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 ¿Por qué existen?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-como-crear-un-volumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Cómo crear un volumen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-como-usar-un-volumen-en-un-contenedor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Cómo usar un volumen en un contenedor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-como-usar-un-bind-mount" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Cómo usar un bind mount
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-como-inspeccionar-y-gestionar-volumenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Cómo inspeccionar y gestionar volúmenes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-volumenes-anonimos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Volúmenes anónimos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-resumen-del-concepto-volumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Resumen del concepto Volumen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepto-4-redes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepto 4: Redes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepto 4: Redes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-por-que-existen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 ¿Por qué existen?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-como-crear-una-red" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Cómo crear una red
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-como-conectar-contenedores-a-una-red" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Cómo conectar contenedores a una red
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-como-se-comunican-los-contenedores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Cómo se comunican los contenedores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-como-inspeccionar-y-gestionar-redes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Cómo inspeccionar y gestionar redes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-resumen-del-concepto-red" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Resumen del concepto Red
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepto-5-dockerfile-crear-tus-propias-imagenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepto 5: Dockerfile (crear tus propias imágenes)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepto 5: Dockerfile (crear tus propias imágenes)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-que-es-un-dockerfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 ¿Qué es un Dockerfile?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-estructura-y-ciclo-de-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Estructura y ciclo de trabajo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-instrucciones-esenciales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Instrucciones esenciales
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-ejemplo-1-nginx-sirviendo-un-html-estatico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Ejemplo 1 — Nginx sirviendo un HTML estático
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-ejemplo-2-app-nodejs-con-cacheo-de-dependencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Ejemplo 2 — App Node.js (con cacheo de dependencias)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-el-archivo-dockerignore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 El archivo .dockerignore
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-reconstruir-y-etiquetar-versiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 Reconstruir y etiquetar versiones
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#58-buenas-practicas-rapidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8 Buenas prácticas rápidas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#59-resumen-del-concepto-dockerfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.9 Resumen del concepto Dockerfile
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepto-6-docker-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepto 6: Docker Compose
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepto 6: Docker Compose">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-que-es-y-por-que-existe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 ¿Qué es y por qué existe?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-estructura-del-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Estructura del proyecto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-archivo-composeyaml-con-todos-los-conceptos-combinados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Archivo compose.yaml con todos los conceptos combinados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-explicacion-linea-por-linea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Explicación línea por línea
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-ejemplo-con-healthcheck" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 Ejemplo con healthcheck
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-comandos-de-compose-crear-usar-gestionar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 Comandos de Compose (crear, usar, gestionar)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#67-resumen-del-concepto-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7 Resumen del concepto Compose
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepto-7-combinacion-final-proyecto-integrador" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepto 7: Combinación final — proyecto integrador
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepto 7: Combinación final — proyecto integrador">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-estructura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Estructura
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-archivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Archivos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-flujo-de-uso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Flujo de uso
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-que-conceptos-acabas-de-usar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Qué conceptos acabas de usar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limpieza-periodica-recomendado-al-final-de-cada-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limpieza periódica (recomendado al final de cada sesión)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-aprendizaje-sugerida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ruta de aprendizaje sugerida
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alpine_linux_aislado_en_docker_desktop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crear un contenedor aislado Alpine Linux
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Introducción
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepto-1-imagenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepto 1: Imágenes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepto 1: Imágenes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-que-es-una-imagen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 ¿Qué es una imagen?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-de-donde-salen-las-imagenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 ¿De dónde salen las imágenes?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-como-obtener-una-imagen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Cómo obtener una imagen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-como-listar-y-examinar-imagenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Cómo listar y examinar imágenes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-como-gestionar-imagenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Cómo gestionar imágenes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-resumen-del-concepto-imagen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Resumen del concepto Imagen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepto-2-contenedores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepto 2: Contenedores
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepto 2: Contenedores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-que-es-un-contenedor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 ¿Qué es un contenedor?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-como-crear-y-ejecutar-un-contenedor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Cómo crear y ejecutar un contenedor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-como-listar-contenedores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Cómo listar contenedores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-ciclo-de-vida-del-contenedor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Ciclo de vida del contenedor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-interactuar-con-un-contenedor-en-ejecucion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Interactuar con un contenedor en ejecución
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-inspeccionar-un-contenedor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 Inspeccionar un contenedor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-copiar-archivos-entre-host-y-contenedor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 Copiar archivos entre host y contenedor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#28-como-eliminar-contenedores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8 Cómo eliminar contenedores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#29-resumen-del-concepto-contenedor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.9 Resumen del concepto Contenedor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepto-3-volumenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepto 3: Volúmenes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepto 3: Volúmenes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-por-que-existen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 ¿Por qué existen?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-como-crear-un-volumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Cómo crear un volumen
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-como-usar-un-volumen-en-un-contenedor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Cómo usar un volumen en un contenedor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-como-usar-un-bind-mount" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Cómo usar un bind mount
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-como-inspeccionar-y-gestionar-volumenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Cómo inspeccionar y gestionar volúmenes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-volumenes-anonimos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Volúmenes anónimos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-resumen-del-concepto-volumen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Resumen del concepto Volumen
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepto-4-redes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepto 4: Redes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepto 4: Redes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-por-que-existen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 ¿Por qué existen?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-como-crear-una-red" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Cómo crear una red
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-como-conectar-contenedores-a-una-red" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Cómo conectar contenedores a una red
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-como-se-comunican-los-contenedores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Cómo se comunican los contenedores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-como-inspeccionar-y-gestionar-redes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Cómo inspeccionar y gestionar redes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-resumen-del-concepto-red" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Resumen del concepto Red
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepto-5-dockerfile-crear-tus-propias-imagenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepto 5: Dockerfile (crear tus propias imágenes)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepto 5: Dockerfile (crear tus propias imágenes)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-que-es-un-dockerfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 ¿Qué es un Dockerfile?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-estructura-y-ciclo-de-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Estructura y ciclo de trabajo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-instrucciones-esenciales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Instrucciones esenciales
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#54-ejemplo-1-nginx-sirviendo-un-html-estatico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 Ejemplo 1 — Nginx sirviendo un HTML estático
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#55-ejemplo-2-app-nodejs-con-cacheo-de-dependencias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 Ejemplo 2 — App Node.js (con cacheo de dependencias)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#56-el-archivo-dockerignore" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 El archivo .dockerignore
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#57-reconstruir-y-etiquetar-versiones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 Reconstruir y etiquetar versiones
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#58-buenas-practicas-rapidas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8 Buenas prácticas rápidas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#59-resumen-del-concepto-dockerfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.9 Resumen del concepto Dockerfile
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepto-6-docker-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepto 6: Docker Compose
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepto 6: Docker Compose">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-que-es-y-por-que-existe" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 ¿Qué es y por qué existe?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-estructura-del-proyecto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Estructura del proyecto
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-archivo-composeyaml-con-todos-los-conceptos-combinados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Archivo compose.yaml con todos los conceptos combinados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-explicacion-linea-por-linea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Explicación línea por línea
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#65-ejemplo-con-healthcheck" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 Ejemplo con healthcheck
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#66-comandos-de-compose-crear-usar-gestionar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 Comandos de Compose (crear, usar, gestionar)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#67-resumen-del-concepto-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7 Resumen del concepto Compose
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepto-7-combinacion-final-proyecto-integrador" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepto 7: Combinación final — proyecto integrador
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Concepto 7: Combinación final — proyecto integrador">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-estructura" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Estructura
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-archivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Archivos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-flujo-de-uso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Flujo de uso
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-que-conceptos-acabas-de-usar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Qué conceptos acabas de usar
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limpieza-periodica-recomendado-al-final-de-cada-sesion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limpieza periódica (recomendado al final de cada sesión)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ruta-de-aprendizaje-sugerida" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ruta de aprendizaje sugerida
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="guia-de-docker-en-windows-cmd">Guía de Docker en Windows (CMD)</h1>
+<p>Estructurada por conceptos, de básico a avanzado. Cada concepto se explica por separado y en profundidad (qué es, cómo se crea, cómo se usa, cómo se gestiona), y al final se ve cómo se combinan todos.</p>
+<ul>
+<li><strong>Entorno:</strong> Docker Desktop / CMD de Windows</li>
+<li><strong>Nivel:</strong> Básico → Intermedio (con ejemplos prácticos)</li>
+</ul>
+<hr />
+<h2 id="introduccion">Introducción</h2>
+<p>La idea es que cada concepto se explique <strong>por separado y en profundidad</strong> (qué es, cómo se crea, cómo se usa, cómo se gestiona), y <strong>al final</strong> ver cómo se combinan todos. Así el aprendizaje es acumulativo: no usas volúmenes hasta entender imágenes y contenedores, no usas Compose hasta entender redes y volúmenes.</p>
+<p>La guía sigue este orden:</p>
+<ol>
+<li><strong>Imágenes</strong> (la base de todo)</li>
+<li><strong>Contenedores</strong> (ejecutar imágenes)</li>
+<li><strong>Volúmenes</strong> (persistir datos)</li>
+<li><strong>Redes</strong> (comunicar contenedores)</li>
+<li><strong>Dockerfile</strong> (crear tus propias imágenes)</li>
+<li><strong>Docker Compose</strong> (orquestar todo junto)</li>
+<li><strong>Combinación final</strong> (proyecto integrador)</li>
+</ol>
+<hr />
+<h2 id="concepto-1-imagenes">Concepto 1: Imágenes</h2>
+<h3 id="11-que-es-una-imagen">1.1 ¿Qué es una imagen?</h3>
+<p>Una imagen es una <strong>plantilla de solo lectura</strong> que contiene un sistema de archivos completo: sistema operativo base, dependencias, código y configuración. No se ejecuta por sí sola; es el "molde" a partir del cual se crean contenedores.</p>
+<p>Piensa en una imagen como una <strong>clase</strong> en programación, y en un contenedor como una <strong>instancia</strong> de esa clase.</p>
+<p>Una imagen se compone de <strong>capas</strong>. Cada instrucción de un Dockerfile genera una capa. Docker reutiliza capas idénticas entre imágenes, por eso las imágenes comparten espacio en disco.</p>
+<h3 id="12-de-donde-salen-las-imagenes">1.2 ¿De dónde salen las imágenes?</h3>
+<p>Hay tres fuentes:</p>
+<ul>
+<li><strong>Docker Hub</strong> (registro público oficial): <code>nginx</code>, <code>postgres</code>, <code>node</code>, <code>alpine</code>...</li>
+<li><strong>Registros privados</strong> (Docker Hub privado, GitHub Container Registry, Azure ACR, AWS ECR...).</li>
+<li><strong>Construidas por ti</strong> a partir de un Dockerfile (lo verás en el Concepto 5).</li>
+</ul>
+<h3 id="13-como-obtener-una-imagen">1.3 Cómo obtener una imagen</h3>
+<pre><code class="language-cmd">docker pull nginx
+docker pull nginx:alpine
+docker pull postgres:16
+</code></pre>
+<ul>
+<li><code>docker pull nginx</code> descarga la etiqueta <code>latest</code> (la más reciente, no siempre la más estable).</li>
+<li><code>docker pull nginx:alpine</code> descarga una variante basada en Alpine Linux, mucho más pequeña.</li>
+<li><code>docker pull postgres:16</code> fija una versión concreta. <strong>Buena práctica:</strong> fija siempre versiones explícitas en proyectos reales para evitar sorpresas.</li>
+</ul>
+<h3 id="14-como-listar-y-examinar-imagenes">1.4 Cómo listar y examinar imágenes</h3>
+<pre><code class="language-cmd">docker images
+docker image inspect nginx:alpine
+docker history nginx:alpine
+</code></pre>
+<ul>
+<li><code>docker images</code> muestra las imágenes locales con su etiqueta, ID, tamaño y fecha.</li>
+<li><code>docker image inspect</code> devuelve un JSON con toda la configuración: variables de entorno, comando por defecto, puertos expuestos, capas...</li>
+<li><code>docker history</code> muestra las capas que componen la imagen y qué instrucción las generó.</li>
+</ul>
+<h3 id="15-como-gestionar-imagenes">1.5 Cómo gestionar imágenes</h3>
+<p><strong>Etiquetar</strong> (asignar un nombre/versión distinto a una imagen existente):</p>
+<pre><code class="language-cmd">docker tag nginx:alpine mi-nginx:1.0
+</code></pre>
+<p>Esto no duplica la imagen en disco; solo crea otra referencia a la misma.</p>
+<p><strong>Eliminar</strong> una imagen:</p>
+<pre><code class="language-cmd">docker rmi mi-nginx:1.0
+</code></pre>
+<p>Si la imagen está siendo usada por un contenedor (aunque esté detenido), <code>rmi</code> falla. Debes eliminar primero el contenedor.</p>
+<p><strong>Buscar</strong> imágenes en Docker Hub desde CMD:</p>
+<pre><code class="language-cmd">docker search postgres
+</code></pre>
+<p><strong>Limpiar imágenes huérfanas</strong> (dangling: sin etiqueta, restos de builds):</p>
+<pre><code class="language-cmd">docker image prune
+docker image prune -a
+</code></pre>
+<ul>
+<li><code>prune</code>: borra solo las imágenes dangling.</li>
+<li><code>-a</code>: borra <strong>todas</strong> las imágenes no usadas por ningún contenedor. <strong>Cuidado</strong>: puede borrar cosas que querías conservar.</li>
+</ul>
+<h3 id="16-resumen-del-concepto-imagen">1.6 Resumen del concepto Imagen</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Acción</th>
+<th style="text-align: left;">Comando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Descargar</td>
+<td style="text-align: left;"><code>docker pull nombre:tag</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Listar</td>
+<td style="text-align: left;"><code>docker images</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Inspeccionar</td>
+<td style="text-align: left;"><code>docker image inspect nombre:tag</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Ver capas</td>
+<td style="text-align: left;"><code>docker history nombre:tag</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Etiquetar</td>
+<td style="text-align: left;"><code>docker tag origen destino:tag</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Eliminar</td>
+<td style="text-align: left;"><code>docker rmi nombre:tag</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Limpiar huérfanas</td>
+<td style="text-align: left;"><code>docker image prune -a</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="concepto-2-contenedores">Concepto 2: Contenedores</h2>
+<h3 id="21-que-es-un-contenedor">2.1 ¿Qué es un contenedor?</h3>
+<p>Un contenedor es una <strong>instancia en ejecución</strong> de una imagen. Es un proceso aislado en el sistema (no una máquina virtual completa), con su propio sistema de archivos efímero, su propia red y sus propios procesos.</p>
+<p><strong>Efímero</strong> significa que si eliminas el contenedor, cualquier cambio en su sistema de archivos se pierde. Para persistir datos necesitarás volúmenes (Concepto 3).</p>
+<h3 id="22-como-crear-y-ejecutar-un-contenedor">2.2 Cómo crear y ejecutar un contenedor</h3>
+<p>El comando central es <code>docker run</code>. Hace tres cosas: descarga la imagen si no existe, crea el contenedor y lo arranca.</p>
+<p><strong>Ejemplo mínimo</strong> (se ejecuta, imprime y termina):</p>
+<pre><code class="language-cmd">docker run alpine echo &quot;Hola&quot;
+</code></pre>
+<p><strong>Ejemplo de servidor web en segundo plano:</strong></p>
+<pre><code class="language-cmd">docker run -d --name mi-nginx -p 8080:80 nginx:alpine
+</code></pre>
+<p>Desglose de cada opción:</p>
+<ul>
+<li><code>-d</code> (detach): ejecuta en segundo plano y te devuelve el prompt de CMD.</li>
+<li><code>--name mi-nginx</code>: nombre legible. Sin esto Docker genera uno aleatorio.</li>
+<li><code>-p 8080:80</code>: mapea el puerto <strong>8080 del host Windows</strong> al <strong>80 del contenedor</strong>. Sin <code>-p</code>, el servicio no es accesible desde fuera del contenedor.</li>
+<li><code>nginx:alpine</code>: imagen de la que se crea el contenedor.</li>
+</ul>
+<h3 id="23-como-listar-contenedores">2.3 Cómo listar contenedores</h3>
+<pre><code class="language-cmd">docker ps
+docker ps -a
+</code></pre>
+<ul>
+<li><code>docker ps</code>: solo los que están <strong>corriendo</strong>.</li>
+<li><code>docker ps -a</code>: <strong>todos</strong>, incluidos los detenidos. Ahí verás el estado (<code>Up</code>, <code>Exited</code>).</li>
+</ul>
+<h3 id="24-ciclo-de-vida-del-contenedor">2.4 Ciclo de vida del contenedor</h3>
+<p>Un contenedor puede estar en estos estados: <strong>created → running → paused → stopped → removed</strong>.</p>
+<pre><code class="language-cmd">docker stop mi-nginx
+docker start mi-nginx
+docker restart mi-nginx
+docker pause mi-nginx
+docker unpause mi-nginx
+docker rm mi-nginx
+</code></pre>
+<ul>
+<li><code>stop</code>: envía SIGTERM y espera; si no termina, SIGKILL tras 10 segundos.</li>
+<li><code>start</code>: arranca un contenedor detenido.</li>
+<li><code>restart</code>: reinicia.</li>
+<li><code>pause</code> / <code>unpause</code>: congela los procesos (útil para debug).</li>
+<li><code>rm</code>: elimina el contenedor. Si está corriendo, falla; usa <code>-f</code> para forzar.</li>
+</ul>
+<h3 id="25-interactuar-con-un-contenedor-en-ejecucion">2.5 Interactuar con un contenedor en ejecución</h3>
+<p><strong>Ver logs:</strong></p>
+<pre><code class="language-cmd">docker logs mi-nginx
+docker logs mi-nginx --tail 50
+docker logs mi-nginx -f
+</code></pre>
+<ul>
+<li><code>--tail 50</code>: últimas 50 líneas.</li>
+<li><code>-f</code>: sigue en tiempo real (como <code>tail -f</code>). Sal con <code>Ctrl+C</code>.</li>
+</ul>
+<p><strong>Ejecutar comandos dentro</strong> (abrir una shell):</p>
+<pre><code class="language-cmd">docker exec -it mi-nginx sh
+</code></pre>
+<ul>
+<li><code>exec</code>: ejecuta un comando en un contenedor ya corriendo.</li>
+<li><code>-it</code>: interactivo + terminal. Sin esto no tendrías prompt.</li>
+<li><code>sh</code>: la shell disponible en Alpine. En imágenes basadas en Debian/Ubuntu puedes usar <code>bash</code>. Sal con <code>exit</code>.</li>
+</ul>
+<p><strong>Comando suelto sin abrir shell:</strong></p>
+<pre><code class="language-cmd">docker exec mi-nginx ls /usr/share/nginx/html
+</code></pre>
+<h3 id="26-inspeccionar-un-contenedor">2.6 Inspeccionar un contenedor</h3>
+<pre><code class="language-cmd">docker inspect mi-nginx
+docker stats
+docker top mi-nginx
+docker port mi-nginx
+</code></pre>
+<ul>
+<li><code>inspect</code>: JSON con IP, mounts, variables de entorno, comando, etc.</li>
+<li><code>stats</code>: CPU/memoria/red de todos los contenedores en tiempo real. Sal con <code>Ctrl+C</code>.</li>
+<li><code>top</code>: procesos del contenedor vistos desde el host.</li>
+<li><code>port</code>: mapeos de puertos activos.</li>
+</ul>
+<h3 id="27-copiar-archivos-entre-host-y-contenedor">2.7 Copiar archivos entre host y contenedor</h3>
+<pre><code class="language-cmd">docker cp C:\archivo.txt mi-nginx:/tmp/archivo.txt
+docker cp mi-nginx:/etc/nginx/nginx.conf C:\nginx.conf
+</code></pre>
+<p>Útil para inspeccionar configuración o pasar archivos sin reconstruir la imagen.</p>
+<h3 id="28-como-eliminar-contenedores">2.8 Cómo eliminar contenedores</h3>
+<pre><code class="language-cmd">docker rm mi-nginx
+docker rm -f mi-nginx
+docker container prune
+</code></pre>
+<ul>
+<li><code>rm</code>: elimina uno detenido.</li>
+<li><code>-f</code>: fuerza aunque esté corriendo.</li>
+<li><code>container prune</code>: elimina <strong>todos</strong> los detenidos de golpe.</li>
+</ul>
+<h3 id="29-resumen-del-concepto-contenedor">2.9 Resumen del concepto Contenedor</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Acción</th>
+<th style="text-align: left;">Comando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Crear y ejecutar</td>
+<td style="text-align: left;"><code>docker run [opciones] imagen [cmd]</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Listar corriendo</td>
+<td style="text-align: left;"><code>docker ps</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Listar todos</td>
+<td style="text-align: left;"><code>docker ps -a</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Detener / arrancar</td>
+<td style="text-align: left;"><code>docker stop / start nombre</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Reiniciar</td>
+<td style="text-align: left;"><code>docker restart nombre</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Ver logs</td>
+<td style="text-align: left;"><code>docker logs [-f] [--tail N] nombre</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Shell dentro</td>
+<td style="text-align: left;"><code>docker exec -it nombre sh</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Inspeccionar</td>
+<td style="text-align: left;"><code>docker inspect nombre</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Copiar archivos</td>
+<td style="text-align: left;"><code>docker cp origen destino</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Eliminar</td>
+<td style="text-align: left;"><code>docker rm [-f] nombre</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Limpiar detenidos</td>
+<td style="text-align: left;"><code>docker container prune</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="concepto-3-volumenes">Concepto 3: Volúmenes</h2>
+<h3 id="31-por-que-existen">3.1 ¿Por qué existen?</h3>
+<p>Los contenedores son <strong>efímeros</strong>. Si corres una base de datos y eliminas el contenedor, los datos desaparecen. Los volúmenes resuelven esto: almacenamiento <strong>gestionado por Docker</strong>, fuera del ciclo de vida del contenedor.</p>
+<p>Hay dos mecanismos de persistencia:</p>
+<ul>
+<li><strong>Volumen</strong> (<code>-v nombre:/ruta</code>): Docker gestiona dónde se guarda (en Windows, dentro del disco virtual de Docker Desktop). Recomendado para producción y bases de datos.</li>
+<li><strong>Bind mount</strong> (<code>-v C:\ruta:/ruta</code>): montas una carpeta concreta del host. Recomendado para desarrollo, porque editas en Windows y ves los cambios al instante en el contenedor.</li>
+</ul>
+<h3 id="32-como-crear-un-volumen">3.2 Cómo crear un volumen</h3>
+<pre><code class="language-cmd">docker volume create datos-postgres
+docker volume ls
+</code></pre>
+<p><code>docker volume create</code> crea un volumen vacío. No necesitas crearlo antes de usarlo: si en <code>docker run</code> referencias un volumen inexistente, Docker lo crea automáticamente.</p>
+<h3 id="33-como-usar-un-volumen-en-un-contenedor">3.3 Cómo usar un volumen en un contenedor</h3>
+<pre><code class="language-cmd">docker run -d --name db -e POSTGRES_PASSWORD=secreto -v datos-postgres:/var/lib/postgresql/data postgres:16
+</code></pre>
+<ul>
+<li><code>-v datos-postgres:/var/lib/postgresql/data</code>: monta el volumen <code>datos-postgres</code> en la ruta donde PostgreSQL guarda sus datos.</li>
+<li><code>-e POSTGRES_PASSWORD=secreto</code>: variable de entorno requerida por la imagen de Postgres.</li>
+</ul>
+<p>Si ahora haces <code>docker rm -f db</code> y vuelves a crear el contenedor con el mismo <code>-v</code>, <strong>los datos siguen ahí</strong>.</p>
+<h3 id="34-como-usar-un-bind-mount">3.4 Cómo usar un bind mount</h3>
+<pre><code class="language-cmd">docker run -d --name web-dev -p 8082:80 -v C:\mi-proyecto\html:/usr/share/nginx/html nginx:alpine
+</code></pre>
+<p>Cualquier cambio en <code>C:\mi-proyecto\html</code> se refleja inmediatamente dentro del contenedor. Ideal para desarrollo.</p>
+<blockquote>
+<p><strong>Nota para Windows:</strong> usa rutas absolutas con <code>C:\...</code> o <code>//c/...</code>. Evita rutas relativas con <code>-v ./carpeta:...</code> desde CMD, porque a veces no se resuelven como esperas. Si necesitas rutas relativas, usa <code>docker compose</code> (que sí las resuelve bien) o <code>%cd%</code>:</p>
+<p><code>cmd
+docker run -d -v %cd%\html:/usr/share/nginx/html nginx:alpine</code></p>
+</blockquote>
+<h3 id="35-como-inspeccionar-y-gestionar-volumenes">3.5 Cómo inspeccionar y gestionar volúmenes</h3>
+<pre><code class="language-cmd">docker volume ls
+docker volume inspect datos-postgres
+docker volume rm datos-postgres
+docker volume prune
+</code></pre>
+<ul>
+<li><code>inspect</code>: muestra la ruta real en el host donde Docker guarda el volumen (<code>Mountpoint</code>).</li>
+<li><code>rm</code>: elimina uno. Falla si está en uso por un contenedor.</li>
+<li><code>prune</code>: elimina <strong>todos</strong> los volúmenes no usados. <strong>Peligro</strong>: si tienes datos importantes en un volumen sin contenedor activo, se borran.</li>
+</ul>
+<h3 id="36-volumenes-anonimos">3.6 Volúmenes anónimos</h3>
+<p>Si usas <code>-v /ruta</code> (sin nombre a la izquierda), Docker crea un volumen anónimo con nombre aleatorio. Se elimina con <code>docker rm -v</code> o con <code>docker volume prune</code>. <strong>Evítalos</strong> en proyectos: no los puedes referenciar de forma legible.</p>
+<h3 id="37-resumen-del-concepto-volumen">3.7 Resumen del concepto Volumen</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Acción</th>
+<th style="text-align: left;">Comando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Crear</td>
+<td style="text-align: left;"><code>docker volume create nombre</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Listar</td>
+<td style="text-align: left;"><code>docker volume ls</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Inspeccionar</td>
+<td style="text-align: left;"><code>docker volume inspect nombre</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Usar en contenedor</td>
+<td style="text-align: left;"><code>docker run -v nombre:/ruta ...</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Bind mount</td>
+<td style="text-align: left;"><code>docker run -v C:\ruta:/ruta ...</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Eliminar</td>
+<td style="text-align: left;"><code>docker volume rm nombre</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Limpiar no usados</td>
+<td style="text-align: left;"><code>docker volume prune</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="concepto-4-redes">Concepto 4: Redes</h2>
+<h3 id="41-por-que-existen">4.1 ¿Por qué existen?</h3>
+<p>Por defecto, un contenedor vive aislado en su propia red virtual (<code>bridge</code> por defecto). Puede salir a Internet, pero otros contenedores <strong>no pueden resolverlo por nombre</strong>. Si tienes una app y una base de datos en contenedores separados, necesitas una <strong>red definida por el usuario</strong> para que se resuelvan por nombre (<code>db</code>, <code>api</code>...).</p>
+<p>Tipos de red en Docker:</p>
+<ul>
+<li><strong>bridge</strong> (por defecto): aislada, con NAT a Internet. Sin resolución DNS por nombre entre contenedores.</li>
+<li><strong>user-defined bridge</strong>: igual, pero <strong>con DNS automático</strong> por nombre de contenedor. Es la que usarás en el 90% de los casos.</li>
+<li><strong>host</strong>: el contenedor comparte la red del host. En Windows Desktop no está totalmente soportado.</li>
+<li><strong>none</strong>: sin red. Aislamiento total.</li>
+</ul>
+<h3 id="42-como-crear-una-red">4.2 Cómo crear una red</h3>
+<pre><code class="language-cmd">docker network create mi-red
+docker network ls
+</code></pre>
+<h3 id="43-como-conectar-contenedores-a-una-red">4.3 Cómo conectar contenedores a una red</h3>
+<p>Dos formas. <strong>Al crear el contenedor:</strong></p>
+<pre><code class="language-cmd">docker run -d --name db --network mi-red -e POSTGRES_PASSWORD=secreto postgres:16
+docker run -d --name api --network mi-red -p 3000:3000 mi-node-app
+</code></pre>
+<p><strong>Conectando uno ya existente:</strong></p>
+<pre><code class="language-cmd">docker network connect mi-red api
+docker network disconnect mi-red api
+</code></pre>
+<h3 id="44-como-se-comunican-los-contenedores">4.4 Cómo se comunican los contenedores</h3>
+<p>Dentro de <code>api</code>, puedes conectarte a la base de datos usando <code>db</code> como <strong>hostname</strong>. Docker resuelve ese nombre a la IP interna del contenedor <code>db</code> dentro de la red <code>mi-red</code>. No necesitas saber IPs.</p>
+<p>Si estás dentro de un contenedor, puedes comprobar la resolución con:</p>
+<pre><code class="language-cmd">docker exec -it api ping db
+</code></pre>
+<p><em>(En imágenes <code>alpine</code> con <code>ping</code> instalado; si no, usa <code>getent hosts db</code> o <code>nslookup db</code>.)</em></p>
+<h3 id="45-como-inspeccionar-y-gestionar-redes">4.5 Cómo inspeccionar y gestionar redes</h3>
+<pre><code class="language-cmd">docker network inspect mi-red
+docker network rm mi-red
+docker network prune
+</code></pre>
+<ul>
+<li><code>inspect</code>: muestra los contenedores conectados y sus IPs internas.</li>
+<li><code>rm</code>: elimina una red sin contenedores conectados.</li>
+<li><code>prune</code>: elimina todas las redes no usadas (excepto las del sistema: bridge, host, none).</li>
+</ul>
+<h3 id="46-resumen-del-concepto-red">4.6 Resumen del concepto Red</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Acción</th>
+<th style="text-align: left;">Comando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Crear</td>
+<td style="text-align: left;"><code>docker network create nombre</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Listar</td>
+<td style="text-align: left;"><code>docker network ls</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Conectar al crear</td>
+<td style="text-align: left;"><code>docker run --network nombre ...</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Conectar después</td>
+<td style="text-align: left;"><code>docker network connect nombre contenedor</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Desconectar</td>
+<td style="text-align: left;"><code>docker network disconnect nombre contenedor</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Inspeccionar</td>
+<td style="text-align: left;"><code>docker network inspect nombre</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Eliminar</td>
+<td style="text-align: left;"><code>docker network rm nombre</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Limpiar</td>
+<td style="text-align: left;"><code>docker network prune</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="concepto-5-dockerfile-crear-tus-propias-imagenes">Concepto 5: Dockerfile (crear tus propias imágenes)</h2>
+<h3 id="51-que-es-un-dockerfile">5.1 ¿Qué es un Dockerfile?</h3>
+<p>Un archivo de texto (normalmente llamado <code>Dockerfile</code>, sin extensión) con instrucciones para construir una imagen. Cada instrucción crea una <strong>capa</strong>. Docker reutiliza capas idénticas entre builds, por eso el orden importa.</p>
+<h3 id="52-estructura-y-ciclo-de-trabajo">5.2 Estructura y ciclo de trabajo</h3>
+<ol>
+<li>Escribes <code>Dockerfile</code> y (opcionalmente) <code>.dockerignore</code>.</li>
+<li>Ejecutas <code>docker build -t nombre:tag .</code> desde la carpeta del Dockerfile.</li>
+<li>Docker produce una imagen local.</li>
+<li>La ejecutas con <code>docker run</code>.</li>
+</ol>
+<h3 id="53-instrucciones-esenciales">5.3 Instrucciones esenciales</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Instrucción</th>
+<th style="text-align: left;">Cuándo se ejecuta</th>
+<th style="text-align: left;">Propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>FROM</code></td>
+<td style="text-align: left;">Build</td>
+<td style="text-align: left;">Imagen base obligatoria. Debe ser la primera instrucción.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>WORKDIR</code></td>
+<td style="text-align: left;">Build</td>
+<td style="text-align: left;">Define el directorio de trabajo para las siguientes instrucciones.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>COPY</code></td>
+<td style="text-align: left;">Build</td>
+<td style="text-align: left;">Copia archivos del host a la imagen.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ADD</code></td>
+<td style="text-align: left;">Build</td>
+<td style="text-align: left;">Como <code>COPY</code>, pero además descomprime <code>.tar</code> y descarga URLs. <strong>Prefiere <code>COPY</code>.</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>RUN</code></td>
+<td style="text-align: left;">Build</td>
+<td style="text-align: left;">Ejecuta un comando dentro de la imagen (instalar paquetes, compilar).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ENV</code></td>
+<td style="text-align: left;">Build</td>
+<td style="text-align: left;">Variable de entorno persistente en la imagen.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ARG</code></td>
+<td style="text-align: left;">Build</td>
+<td style="text-align: left;">Variable de build (solo durante la construcción).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>EXPOSE</code></td>
+<td style="text-align: left;">Build</td>
+<td style="text-align: left;">Documenta el puerto. <strong>No abre el puerto por sí sola</strong>; solo informa.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>USER</code></td>
+<td style="text-align: left;">Build</td>
+<td style="text-align: left;">Usuario con el que se ejecutarán <code>CMD</code>/<code>ENTRYPOINT</code> y <code>RUN</code> posteriores.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CMD</code></td>
+<td style="text-align: left;">Run</td>
+<td style="text-align: left;">Comando por defecto al arrancar el contenedor. Sobrescribible por <code>docker run ... comando</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ENTRYPOINT</code></td>
+<td style="text-align: left;">Run</td>
+<td style="text-align: left;">Comando fijo del contenedor. Los argumentos de <code>docker run</code> se añaden como argumentos.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>HEALTHCHECK</code></td>
+<td style="text-align: left;">Run</td>
+<td style="text-align: left;">Comando que comprueba si el contenedor está sano.</td>
+</tr>
+</tbody>
+</table>
+<p><strong><code>CMD</code> vs <code>ENTRYPOINT</code>:</strong></p>
+<ul>
+<li><code>CMD ["node","index.js"]</code> → si ejecutas <code>docker run imagen sh</code>, se sustituye por <code>sh</code>.</li>
+<li><code>ENTRYPOINT ["node","index.js"]</code> → <code>docker run imagen sh</code> se convierte en <code>node index.js sh</code> (se <strong>añade</strong>, no se sustituye).</li>
+<li>Patrón común: <code>ENTRYPOINT ["node"]</code> + <code>CMD ["index.js"]</code> → por defecto ejecuta <code>node index.js</code>, pero puedes hacer <code>docker run imagen otro.js</code>.</li>
+</ul>
+<h3 id="54-ejemplo-1-nginx-sirviendo-un-html-estatico">5.4 Ejemplo 1 — Nginx sirviendo un HTML estático</h3>
+<p><code>Dockerfile</code>:</p>
+<pre><code class="language-dockerfile">FROM nginx:alpine
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+</code></pre>
+<p><code>index.html</code>:</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;&lt;h1&gt;Hola desde mi imagen&lt;/h1&gt;&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Build y ejecución:</p>
+<pre><code class="language-cmd">docker build -t mi-web:v1 .
+docker run -d --name web -p 8080:80 mi-web:v1
+</code></pre>
+<p>Abre <code>http://localhost:8080</code>.</p>
+<h3 id="55-ejemplo-2-app-nodejs-con-cacheo-de-dependencias">5.5 Ejemplo 2 — App Node.js (con cacheo de dependencias)</h3>
+<p><code>Dockerfile</code>:</p>
+<pre><code class="language-dockerfile">FROM node:20-alpine
+
+WORKDIR /app
+
+# Copia primero las dependencias → capa cacheada si no cambian
+COPY package*.json ./
+RUN npm install
+
+# Luego el resto del código
+COPY . .
+
+ENV NODE_ENV=production
+
+EXPOSE 3000
+CMD [&quot;node&quot;, &quot;index.js&quot;]
+</code></pre>
+<p><code>package.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;miapp&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;main&quot;: &quot;index.js&quot;,
+  &quot;dependencies&quot;: { &quot;express&quot;: &quot;^4.19.0&quot; }
+}
+</code></pre>
+<p><code>index.js</code>:</p>
+<pre><code class="language-javascript">const express = require('express');
+const app = express();
+app.get('/', (req, res) =&gt; res.send('Hola desde Node en Docker'));
+app.listen(3000, () =&gt; console.log('Escuchando en 3000'));
+</code></pre>
+<p>Build y run:</p>
+<pre><code class="language-cmd">docker build -t mi-node-app:v1 .
+docker run -d --name api -p 3000:3000 mi-node-app:v1
+</code></pre>
+<h3 id="56-el-archivo-dockerignore">5.6 El archivo <code>.dockerignore</code></h3>
+<p>Evita copiar archivos innecesarios al contexto de build (más rápido y más seguro):</p>
+<pre><code class="language-text">node_modules
+.git
+*.log
+Dockerfile
+.dockerignore
+</code></pre>
+<p>Se coloca junto al <code>Dockerfile</code>, en la raíz del contexto.</p>
+<h3 id="57-reconstruir-y-etiquetar-versiones">5.7 Reconstruir y etiquetar versiones</h3>
+<pre><code class="language-cmd">docker build -t mi-node-app:v2 .
+docker build --no-cache -t mi-node-app:v2 .
+docker tag mi-node-app:v2 mi-node-app:latest
+</code></pre>
+<ul>
+<li><code>--no-cache</code>: ignora la caché de capas y reconstruye desde cero. Útil si sospechas que una capa está corrupta o que la caché te engaña.</li>
+<li><code>tag</code>: agrega una etiqueta adicional a una imagen existente.</li>
+</ul>
+<h3 id="58-buenas-practicas-rapidas">5.8 Buenas prácticas rápidas</h3>
+<ul>
+<li>Usa imágenes base pequeñas (<code>alpine</code>, <code>slim</code>).</li>
+<li>Fija versiones: <code>node:20.11-alpine</code>, no <code>node:latest</code>.</li>
+<li>Ordena las instrucciones de <strong>menos cambiante a más cambiante</strong> (dependencias → código).</li>
+<li>Un contenedor = un proceso principal. No metas Node + Nginx en la misma imagen; usa dos servicios (Compose lo resuelve).</li>
+<li>Combina <code>RUN</code> con <code>&amp;&amp;</code> para reducir capas: <code>RUN apt-get update &amp;&amp; apt-get install -y curl &amp;&amp; rm -rf /var/lib/apt/lists/*</code>.</li>
+<li>No ejecutes como root: crea un usuario con <code>USER appuser</code> si es viable.</li>
+<li><code>EXPOSE</code> es documentación; el mapeo real se hace con <code>-p</code> al ejecutar.</li>
+</ul>
+<h3 id="59-resumen-del-concepto-dockerfile">5.9 Resumen del concepto Dockerfile</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Acción</th>
+<th style="text-align: left;">Comando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Construir</td>
+<td style="text-align: left;"><code>docker build -t nombre:tag .</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Construir sin caché</td>
+<td style="text-align: left;"><code>docker build --no-cache -t nombre:tag .</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Etiquetar</td>
+<td style="text-align: left;"><code>docker tag origen destino:tag</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="concepto-6-docker-compose">Concepto 6: Docker Compose</h2>
+<h3 id="61-que-es-y-por-que-existe">6.1 ¿Qué es y por qué existe?</h3>
+<p>Hasta aquí, para levantar app + base de datos has tenido que escribir varios <code>docker run</code> con <code>--network</code>, <code>-v</code>, <code>-e</code>, <code>-p</code>... y recordarlos en orden. <strong>Docker Compose</strong> define todos los servicios en un solo archivo <code>compose.yaml</code> (o <code>docker-compose.yml</code>) y los levanta con un comando.</p>
+<p><strong>Ventaja clave:</strong> los servicios se comunican por nombre automáticamente porque Compose crea una red interna. Y los volúmenes, redes y variables se declaran una sola vez.</p>
+<h3 id="62-estructura-del-proyecto">6.2 Estructura del proyecto</h3>
+<pre><code class="language-text">C:\proyecto\
+├── compose.yaml
+├── Dockerfile
+├── package.json
+├── index.js
+└── (opcional) .env
+</code></pre>
+<h3 id="63-archivo-composeyaml-con-todos-los-conceptos-combinados">6.3 Archivo <code>compose.yaml</code> con todos los conceptos combinados</h3>
+<pre><code class="language-yaml">services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: secreto
+      POSTGRES_DB: miapp
+    volumes:
+      - datos-db:/var/lib/postgresql/data
+    ports:
+      - &quot;5432:5432&quot;
+
+  app:
+    build: .
+    ports:
+      - &quot;3000:3000&quot;
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_PASSWORD: secreto
+    depends_on:
+      - db
+    restart: unless-stopped
+
+volumes:
+  datos-db:
+</code></pre>
+<h3 id="64-explicacion-linea-por-linea">6.4 Explicación línea por línea</h3>
+<ul>
+<li><strong><code>services:</code></strong> → bloque de contenedores de la aplicación.</li>
+<li><strong><code>db:</code></strong> → nombre del servicio. Los otros servicios lo resuelven con <code>db</code> como hostname.</li>
+<li><strong><code>image: postgres:16</code></strong> → usa una imagen ya existente.</li>
+<li><strong><code>build: .</code></strong> → construye la imagen desde el <code>Dockerfile</code> de la carpeta actual. Combínalo siempre con <code>image:</code> si quieres nombre fijo:
+  <code>yaml
+  app:
+    build: .
+    image: miapp:v1</code></li>
+<li><strong><code>ports:</code></strong> → mapeo <code>host:contenedor</code>. Usa string con comillas: <code>"3000:3000"</code>.</li>
+<li><strong><code>environment:</code></strong> → variables de entorno. Alternativa con archivo <code>.env</code>:
+  <code>yaml
+  environment:
+    POSTGRES_PASSWORD: ${DB_PASS}</code></li>
+<li><strong><code>volumes:</code></strong> → <code>nombre:/ruta</code>. El volumen nombrado debe estar declarado en el bloque <code>volumes:</code> de abajo. Si quieres bind mount: <code>- ./html:/usr/share/nginx/html</code>.</li>
+<li><strong><code>depends_on:</code></strong> → orden de arranque. <strong>Ojo:</strong> no espera a que el servicio esté <em>listo</em>, solo a que arranque. Para esperar a que la BD acepte conexiones, usa <code>healthcheck</code> + <code>depends_on: {db: {condition: service_healthy}}</code>.</li>
+<li><strong><code>restart:</code></strong> → política de reinicio: <code>no</code>, <code>always</code>, <code>on-failure</code>, <code>unless-stopped</code>. Usa <code>unless-stopped</code> en producción.</li>
+<li><strong><code>volumes:</code></strong> (bloque final) → declara los volúmenes nombrados que se usarán arriba.</li>
+</ul>
+<h3 id="65-ejemplo-con-healthcheck">6.5 Ejemplo con healthcheck</h3>
+<p>Para que <code>app</code> espere a que <code>db</code> esté <strong>realmente</strong> lista:</p>
+<pre><code class="language-yaml">services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: secreto
+    healthcheck:
+      test: [&quot;CMD-SHELL&quot;, &quot;pg_isready -U postgres&quot;]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    ports:
+      - &quot;3000:3000&quot;
+    depends_on:
+      db:
+        condition: service_healthy
+</code></pre>
+<p><code>healthcheck</code> ejecuta <code>pg_isready</code> periódicamente; <code>app</code> no arranca hasta que <code>db</code> esté <code>healthy</code>.</p>
+<h3 id="66-comandos-de-compose-crear-usar-gestionar">6.6 Comandos de Compose (crear, usar, gestionar)</h3>
+<p><strong>Levantar:</strong></p>
+<pre><code class="language-cmd">docker compose up
+docker compose up -d
+docker compose up -d --build
+</code></pre>
+<ul>
+<li><code>up</code>: construye (si hay <code>build</code>) y arranca todo. Sin <code>-d</code> muestra logs en primer plano (<code>Ctrl+C</code> detiene).</li>
+<li><code>-d</code>: segundo plano.</li>
+<li><code>--build</code>: fuerza reconstrucción antes de arrancar.</li>
+</ul>
+<p><strong>Ver estado y logs:</strong></p>
+<pre><code class="language-cmd">docker compose ps
+docker compose logs
+docker compose logs -f app
+docker compose logs --tail 50 db
+</code></pre>
+<p><strong>Ejecutar comandos dentro de un servicio:</strong></p>
+<pre><code class="language-cmd">docker compose exec app sh
+docker compose exec db psql -U postgres
+docker compose run --rm app npm test
+</code></pre>
+<ul>
+<li><code>exec</code>: dentro de un contenedor <strong>en marcha</strong>.</li>
+<li><code>run</code>: crea un contenedor <strong>temporal</strong> (por eso <code>--rm</code> para borrarlo al terminar). Útil para tareas puntuales (tests, migraciones).</li>
+</ul>
+<p><strong>Reiniciar / reconstruir un servicio concreto:</strong></p>
+<pre><code class="language-cmd">docker compose restart app
+docker compose build app
+docker compose up -d app
+</code></pre>
+<p><strong>Detener sin borrar:</strong></p>
+<pre><code class="language-cmd">docker compose stop
+docker compose start
+</code></pre>
+<p><strong>Bajar todo (destruir contenedores + red):</strong></p>
+<pre><code class="language-cmd">docker compose down
+docker compose down -v
+docker compose down --rmi all
+</code></pre>
+<ul>
+<li><code>down</code>: detiene y elimina contenedores y la red creada por Compose. <strong>Los volúmenes nombrados NO se borran</strong>.</li>
+<li><code>-v</code>: <strong>también</strong> borra los volúmenes. Úsalo solo si quieres perder los datos.</li>
+<li><code>--rmi all</code>: además borra las imágenes construidas.</li>
+</ul>
+<p><strong>Escalar (varias instancias del mismo servicio):</strong></p>
+<pre><code class="language-cmd">docker compose up -d --scale app=3
+</code></pre>
+<p><em>(Requiere que el servicio no tenga <code>ports</code> fijos, o dará conflicto; usa un balanceador delante.)</em></p>
+<h3 id="67-resumen-del-concepto-compose">6.7 Resumen del concepto Compose</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Acción</th>
+<th style="text-align: left;">Comando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Levantar (foreground)</td>
+<td style="text-align: left;"><code>docker compose up</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Levantar (detached)</td>
+<td style="text-align: left;"><code>docker compose up -d [--build]</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Estado</td>
+<td style="text-align: left;"><code>docker compose ps</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Logs</td>
+<td style="text-align: left;"><code>docker compose logs [-f] [servicio]</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Shell dentro</td>
+<td style="text-align: left;"><code>docker compose exec servicio sh</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Comando puntual</td>
+<td style="text-align: left;"><code>docker compose run --rm servicio cmd</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Reconstruir</td>
+<td style="text-align: left;"><code>docker compose build [servicio]</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Detener</td>
+<td style="text-align: left;"><code>docker compose stop</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Arrancar</td>
+<td style="text-align: left;"><code>docker compose start</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">Destruir</td>
+<td style="text-align: left;"><code>docker compose down [-v]</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="concepto-7-combinacion-final-proyecto-integrador">Concepto 7: Combinación final — proyecto integrador</h2>
+<p>Ahora juntamos <strong>todo</strong>: imagen construida con Dockerfile, contenedores orquestados con Compose, volumen para persistir la BD, red interna de Compose, y gestión de logs/ejecución.</p>
+<h3 id="71-estructura">7.1 Estructura</h3>
+<pre><code class="language-text">C:\proyecto-final\
+├── compose.yaml
+├── Dockerfile
+├── .dockerignore
+├── package.json
+├── index.js
+└── public\
+    └── index.html
+</code></pre>
+<h3 id="72-archivos">7.2 Archivos</h3>
+<p><code>Dockerfile</code></p>
+<pre><code class="language-dockerfile">FROM node:20-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm install --omit=dev
+COPY . .
+EXPOSE 3000
+CMD [&quot;node&quot;, &quot;index.js&quot;]
+</code></pre>
+<p><code>.dockerignore</code></p>
+<pre><code class="language-text">node_modules
+.git
+*.log
+</code></pre>
+<p><code>compose.yaml</code></p>
+<pre><code class="language-yaml">services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: secreto
+      POSTGRES_DB: miapp
+    volumes:
+      - datos-db:/var/lib/postgresql/data
+    healthcheck:
+      test: [&quot;CMD-SHELL&quot;, &quot;pg_isready -U postgres&quot;]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    image: miapp:v1
+    ports:
+      - &quot;3000:3000&quot;
+    environment:
+      DB_HOST: db
+      DB_PASSWORD: secreto
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  datos-db:
+</code></pre>
+<p><code>package.json</code> (resumido):</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;miapp&quot;,
+  &quot;main&quot;: &quot;index.js&quot;,
+  &quot;dependencies&quot;: { &quot;express&quot;: &quot;^4.19.0&quot;, &quot;pg&quot;: &quot;^8.11.0&quot; }
+}
+</code></pre>
+<p><code>index.js</code> (ejemplo mínimo que usa la BD):</p>
+<pre><code class="language-javascript">const express = require('express');
+const { Client } = require('pg');
+const app = express();
+
+const client = new Client({
+  host: process.env.DB_HOST,
+  user: 'postgres',
+  password: process.env.DB_PASSWORD,
+  database: 'miapp',
+});
+
+client.connect().then(() =&gt; console.log('Conectado a Postgres'));
+
+app.get('/', async (req, res) =&gt; {
+  const r = await client.query('SELECT NOW() as ahora');
+  res.json({ ok: true, ahora: r.rows[0].ahora });
+});
+
+app.listen(3000, () =&gt; console.log('Escuchando en 3000'));
+</code></pre>
+<h3 id="73-flujo-de-uso">7.3 Flujo de uso</h3>
+<pre><code class="language-cmd">cd C:\proyecto-final
+docker compose up -d --build
+docker compose ps
+docker compose logs -f app
+</code></pre>
+<p>Abre <code>http://localhost:3000</code>. Debe responder <code>{ ok: true, ahora: "..." }</code>.</p>
+<p>Entrar al contenedor:</p>
+<pre><code class="language-cmd">docker compose exec app sh
+docker compose exec db psql -U postgres -d miapp
+</code></pre>
+<p>Comprobar persistencia:</p>
+<pre><code class="language-cmd">docker compose down
+docker compose up -d
+</code></pre>
+<p>Los datos de la BD siguen ahí (volumen <code>datos-db</code>).</p>
+<p>Comprobar que borrando el volumen se pierde:</p>
+<pre><code class="language-cmd">docker compose down -v
+docker compose up -d --build
+</code></pre>
+<p>Ahora la BD está vacía.</p>
+<h3 id="74-que-conceptos-acabas-de-usar">7.4 Qué conceptos acabas de usar</h3>
+<ul>
+<li><strong>Imagen</strong>: construida por <code>Dockerfile</code> (<code>build: .</code>), reutilizada en cada <code>up</code>.</li>
+<li><strong>Contenedor</strong>: creado por Compose para <code>app</code> y <code>db</code>.</li>
+<li><strong>Volumen</strong>: <code>datos-db</code> persistente entre <code>down</code>/<code>up</code>.</li>
+<li><strong>Red</strong>: Compose creó una red interna automáticamente; <code>app</code> resuelve <code>db</code> por nombre.</li>
+<li><strong>Dockerfile</strong>: define cómo se construye la imagen de <code>app</code>.</li>
+<li><strong>Compose</strong>: orquesta todo, incluyendo <code>depends_on</code> + <code>healthcheck</code>.</li>
+<li><strong>Gestión</strong>: <code>ps</code>, <code>logs</code>, <code>exec</code>, <code>down</code>, <code>down -v</code>.</li>
+</ul>
+<hr />
+<h2 id="limpieza-periodica-recomendado-al-final-de-cada-sesion">Limpieza periódica (recomendado al final de cada sesión)</h2>
+<pre><code class="language-cmd">docker system df
+docker system prune
+docker system prune -a --volumes
+</code></pre>
+<ul>
+<li><code>df</code>: cuánto ocupan imágenes, contenedores, volúmenes y caché de build.</li>
+<li><code>prune</code>: borra contenedores detenidos, redes no usadas e imágenes dangling.</li>
+<li><code>prune -a --volumes</code>: borra <strong>todo</strong> lo no usado, incluidos volúmenes. <strong>Usar solo cuando estés seguro.</strong></li>
+</ul>
+<hr />
+<h2 id="ruta-de-aprendizaje-sugerida">Ruta de aprendizaje sugerida</h2>
+<p>Para consolidar cada concepto en orden:</p>
+<ol>
+<li><strong>Imágenes</strong>: haz <code>pull</code> de <code>nginx</code>, <code>postgres</code>, <code>alpine</code>; usa <code>images</code>, <code>inspect</code>, <code>history</code>.</li>
+<li><strong>Contenedores</strong>: levanta <code>nginx</code> con <code>-p</code>, entra con <code>exec</code>, revisa <code>logs</code>, para y elimina.</li>
+<li><strong>Volúmenes</strong>: corre <code>postgres</code> con un volumen; borra el contenedor; vuelve a crearlo y comprueba que los datos siguen.</li>
+<li><strong>Redes</strong>: crea dos contenedores (app Node sencilla + Postgres) en una red propia; conéctalos por nombre.</li>
+<li><strong>Dockerfile</strong>: escribe uno para una app Node o un HTML estático; construye, ejecuta, versiona (<code>:v1</code>, <code>:v2</code>).</li>
+<li><strong>Compose</strong>: pasa el paso 4 a <code>compose.yaml</code>; añade <code>healthcheck</code> y <code>depends_on</code>.</li>
+<li><strong>Proyecto integrador</strong>: combina todo como en el Concepto 7.</li>
+</ol>
+<p>Con este orden, cada bloque nuevo se apoya en lo que ya dominas y al final ves la sinergia completa.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
