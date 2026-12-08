@@ -46,6 +46,7 @@ docker build -t alpine-scripts .
 ```
 
 **Desglose del comando:**
+
 * `-t`: sirve para asignar un nombre (etiqueta) a la imagen que se va a crear.
 * `alpine-scripts`: es el nombre elegido para nuestra imagen.
 * `.`: indica a Docker que busque el archivo `Dockerfile` dentro de la carpeta actual.
@@ -75,6 +76,7 @@ docker run -it --name alpine-pruebas --network none alpine-scripts
 ```
 
 **Desglose de las opciones:**
+
 * `-it`: ejecuta el contenedor en modo interactivo con una terminal asignada.
 * `--name alpine-pruebas`: asigna el nombre `alpine-pruebas` al contenedor.
 * `--network none`: desactiva por completo el acceso a la red, garantizando que el contenedor esté totalmente desconectado de internet y de la red local.
