@@ -1,14 +1,15 @@
 # 🖥️ Bienvenido a Informática
 
-¡Hola! Este es mi espacio personal de apuntes. Aquí iré recopilando todo lo que aprenda, organizado por temas para que sea fácil de repasar y consultar.
+¡Hola! Este es mi espacio personal de apuntes. Aquí iré recopilando todo, organizado por temas para que sea fácil de repasar y consultar.
 
 ## 🗂️ ¿Qué encontrarás aquí?
 
 La web está dividida en varios bloques temáticos. Puedes navegar usando el **menú lateral** o haciendo clic en los siguientes enlaces:
 
-*   **[Máquinas Virtuales](guia-ssh.md):** Aprende a conectarte a entornos remotos y configurar tus primeras máquinas.
+*   **[VirtualBox](guia-ssh.md):** Aprende a conectarte a entornos remotos y configurar tus primeras máquinas.
 *   **[Linux](guia_linea_de_comandos_linux.md):** Domina la línea de comandos y pierde el miedo a la terminal.
 *   **[Python](python.md):** Apuntes de programación, desde lo más básico hasta estructuras de datos.
+*   **[Docker](guia_de_docker_en_windows_cmd.md):** Fundamentos básicos sobre la estructura de contenerización.
 
 ## 💡 ¿Cómo usar estos apuntes?
 
